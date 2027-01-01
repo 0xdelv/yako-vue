@@ -308,7 +308,7 @@ class CoreFactory {
         if(this.isInitialized) throw E("CORE_INITIALIZED");
         if(CONFIG.use_caching) await Caching.init();
         
-        const collective_payload = Vue.reactive({ ...this.sharedPayload, payload });
+        const collective_payload = Vue.reactive({ ...this.sharedPayload, ...payload });
         MANIFEST.data = () => {
             return collective_payload;
         }
@@ -425,7 +425,7 @@ function createManifest() {
 // third-party access to the active context.
 function createDisposableDist(object={}) {
     return {
-        version: "1.0.0",
+        version: "1.0",
         is_disposed: true,
         ...object
     }
